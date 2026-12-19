@@ -62,6 +62,7 @@
             btnCalcola.TabIndex = 2;
             btnCalcola.Text = "Calcola";
             btnCalcola.UseVisualStyleBackColor = true;
+            btnCalcola.Click += btnCalcola_Click;
             // 
             // lblPerimetro
             // 
