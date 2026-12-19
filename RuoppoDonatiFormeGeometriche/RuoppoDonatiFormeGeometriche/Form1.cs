@@ -7,34 +7,32 @@ namespace RuoppoDonatiFormeGeometriche
             InitializeComponent();
         }
 
-        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
-        {
-
-        }
 
         private void btnCalcola_Click(object sender, EventArgs e)
         {
-            
-                // Prendo la misura scritta dall'utente e la trasformo in numero
-                double misura = Convert.ToDouble(txtMisura.Text);
 
-                // Controllo quale figura è stata scelta
-                string scelta = cmbFigura.Text;
-                FiguraGeometrica figura = null;
+            // Data la misura scritta dall'utente, la trasformo in numero
+            double misura = Convert.ToDouble(txtMisura.Text);
 
-                if (scelta == "Quadrato")
-                {
-                    figura = new Quadrato(misura);
-                }
-                else if (scelta == "Cerchio")
-                {
-                    figura = new Cerchio(misura);
-                }
+            // Figura scelta
+            string scelta = cmbFigura.Text;
+            FiguraGeometrica figura = null;
 
-                // Mostro i risultati
-                lblArea.Text = "Area: " + figura.CalcolaArea();
-                lblPerimetro.Text = "Perimetro: " + figura.CalcolaPerimetro();
+            if (scelta == "Quadrato")
+            {
+                figura = new Quadrato(misura);
             }
+            else if (scelta == "Cerchio")
+            {
+                figura = new Cerchio(misura);
+            }
+
+            // Risultati
+            lblArea.Text = "Area: " + figura.CalcolaArea();
+            lblPerimetro.Text = "Perimetro: " + figura.CalcolaPerimetro();
         }
+
+        
     }
+}
 
