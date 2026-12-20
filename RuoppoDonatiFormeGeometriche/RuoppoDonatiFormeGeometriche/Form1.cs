@@ -11,8 +11,14 @@ namespace RuoppoDonatiFormeGeometriche
         private void btnCalcola_Click(object sender, EventArgs e)
         {
 
-            // Data la misura scritta dall'utente, la trasformo in numero
             double misura = Convert.ToDouble(txtMisura.Text);
+
+            // La misura di una figura deve essere maggiore di zero
+            if (misura < 0)
+            {
+                MessageBox.Show("Inserisci una misura maggiore di zero.");
+                return;
+            }
 
             // Controllo quale figura geometrica è stata scelta dall'utente e creo l'oggetto corrispondente
             string scelta = cmbFigura.Text;
@@ -30,18 +36,15 @@ namespace RuoppoDonatiFormeGeometriche
             {
                 figura = new TriangoloEquilatero(misura);
             }
-            else 
+            else if (scelta == "Esagono Regolare")
             {
-                MessageBox.Show("Seleziona una figura geometrica valida.");
-                return;
+                figura = new EsagonoRegolare(misura);
             }
 
             // Calcolo area e perimetro con la figura scelta e aggiorno le label
             lblArea.Text = "Area: " + figura.CalcolaArea();
             lblPerimetro.Text = "Perimetro: " + figura.CalcolaPerimetro();
         }
-
-        
     }
 }
 
