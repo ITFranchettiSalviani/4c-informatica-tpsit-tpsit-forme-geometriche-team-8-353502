@@ -30,6 +30,11 @@ namespace RuoppoDonatiFormeGeometriche
             {
                 figura = new TriangoloEquilatero(misura);
             }
+            else 
+            {
+                MessageBox.Show("Seleziona una figura geometrica valida.");
+                return;
+            }
 
             // Calcolo area e perimetro con la figura scelta e aggiorno le label
             lblArea.Text = "Area: " + figura.CalcolaArea();
