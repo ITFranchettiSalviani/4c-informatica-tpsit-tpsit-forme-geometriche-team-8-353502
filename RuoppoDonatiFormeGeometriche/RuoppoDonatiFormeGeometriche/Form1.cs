@@ -42,7 +42,7 @@ namespace RuoppoDonatiFormeGeometriche
             }
 
             // Calcolo area e perimetro con la figura scelta e aggiorno le label
-            lblArea.Text = "Area: " + figura.CalcolaArea();
+            lblArea.Text = "Area: " + Math.Round(figura.CalcolaArea(), 2);// Arrotondo a 2 decimali
             lblPerimetro.Text = "Perimetro: " + figura.CalcolaPerimetro();
         }
     }
