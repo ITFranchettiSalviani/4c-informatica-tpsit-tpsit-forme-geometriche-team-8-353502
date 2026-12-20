@@ -41,7 +41,7 @@
             // cmbFigura
             // 
             cmbFigura.FormattingEnabled = true;
-            cmbFigura.Items.AddRange(new object[] { "Quadrato", "Cerchio" });
+            cmbFigura.Items.AddRange(new object[] { "Quadrato", "Cerchio", "Triangolo Equilatero" });
             cmbFigura.Location = new Point(275, 177);
             cmbFigura.Name = "cmbFigura";
             cmbFigura.Size = new Size(151, 28);

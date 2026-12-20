@@ -14,7 +14,7 @@ namespace RuoppoDonatiFormeGeometriche
             // Data la misura scritta dall'utente, la trasformo in numero
             double misura = Convert.ToDouble(txtMisura.Text);
 
-            // Figura scelta
+            // Controllo quale figura geometrica è stata scelta dall'utente e creo l'oggetto corrispondente
             string scelta = cmbFigura.Text;
             FiguraGeometrica figura = null;
 
@@ -26,8 +26,12 @@ namespace RuoppoDonatiFormeGeometriche
             {
                 figura = new Cerchio(misura);
             }
+            else if (scelta == "Triangolo Equilatero")
+            {
+                figura = new TriangoloEquilatero(misura);
+            }
 
-            // Risultati
+            // Calcolo area e perimetro con la figura scelta e aggiorno le label
             lblArea.Text = "Area: " + figura.CalcolaArea();
             lblPerimetro.Text = "Perimetro: " + figura.CalcolaPerimetro();
         }
